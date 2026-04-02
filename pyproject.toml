@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "testforge"
+version = "0.1.0"
+description = "TestForge: modern Python test automation framework for UI and API testing"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "playwright>=1.52.0",
+  "pydantic>=2.9.0",
+  "pytest>=8.3.0",
+  "pytest-html>=4.1.1",
+  "pytest-xdist>=3.6.1",
+  "python-dotenv>=1.0.1",
+  "requests>=2.32.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff>=0.11.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra --strict-markers --html=reports/report.html --self-contained-html"
+testpaths = ["tests"]
+markers = [
+  "api: API tests",
+  "ui: UI tests",
+  "smoke: Smoke coverage",
+  "regression: Regression coverage",
+]
